@@ -1,0 +1,40 @@
+html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:#07110C}
+a{color:#E9F2EC}a:hover{color:#3DFF9A}
+@keyframes draw{from{stroke-dashoffset:1600}to{stroke-dashoffset:0}}
+@keyframes tape{to{transform:translateX(-50%)}}
+@keyframes rise{from{opacity:0;transform:translateY(20px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes lattice{to{background-position:28px 28px}}
+@keyframes pulse{50%{opacity:.35}}
+.ln{stroke-dasharray:1600;animation:draw 2.4s cubic-bezier(.23,1,.32,1) both}.tp{animation:tape 40s linear infinite}
+.rise{animation:rise .7s cubic-bezier(.23,1,.32,1) both}.lat{animation:lattice 6s linear infinite}.pl{animation:pulse 1.6s ease-in-out infinite}
+.card{transition:transform .25s cubic-bezier(.23,1,.32,1),border-color .25s}.card:hover{transform:translateY(-4px);border-color:#3DFF9A}
+@keyframes blink{50%{opacity:0}}
+@keyframes flash{0%,100%{background:transparent}10%{background:rgba(61,255,154,.18)}}
+@keyframes fill{from{transform:scaleX(0)}}
+.bk{animation:blink 1s steps(1) infinite}.fl{animation:flash 3s ease-out infinite}.tp2{animation:tape 25s linear infinite}
+.bar{transform-origin:left;animation:fill 1.2s cubic-bezier(.23,1,.32,1) both}
+.nw{transition:background .2s}.nw:hover{background:#0D1C14}
+@keyframes glitch{0%,88%,100%{transform:none;text-shadow:none;clip-path:none}90%{transform:translate(-4px,1px);text-shadow:4px 0 #FF3B30,-4px 0 #3DFF9A}93%{transform:translate(4px,-2px);clip-path:inset(15% 0 45% 0)}96%{transform:translate(-2px,0);clip-path:none;text-shadow:-3px 0 #FF3B30,3px 0 #3DFF9A}}
+@keyframes roll{to{transform:translateY(-80%)}}@keyframes candle{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}@keyframes scan{from{top:0}to{top:100%}}
+@keyframes shine{from{transform:translateX(-120%) skewX(-20deg)}to{transform:translateX(320%) skewX(-20deg)}}@keyframes grow{from{transform:scaleX(0)}}@keyframes reveal{from{opacity:0;transform:translateY(80px) scale(.94)}}
+.gl{display:inline-block;animation:glitch 3.5s steps(1) infinite}.roll{display:flex;flex-direction:column;animation:roll 1.8s cubic-bezier(.16,1,.3,1) .3s both}.rw{display:inline-block;height:1em;line-height:1;overflow:hidden;vertical-align:bottom}
+.cdl{transform-origin:bottom;animation:candle 2.6s ease-in-out infinite}.scan{position:absolute;left:0;right:0;height:2px;background:#3DFF9A;box-shadow:0 0 28px 8px rgba(61,255,154,.45);animation:scan 2.8s linear infinite}
+.card{position:relative;overflow:hidden}.card:hover{transform:perspective(900px) rotateX(5deg) rotateY(-7deg) translateY(-8px)}.card::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,transparent,rgba(61,255,154,.16),transparent);transform:translateX(-120%);pointer-events:none}.card:hover::after{animation:shine .9s cubic-bezier(.23,1,.32,1)}
+@supports (animation-timeline:view()){.rv{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% cover 30%}.prog{position:fixed;top:0;left:0;right:0;height:3px;background:#3DFF9A;transform-origin:left;z-index:9;animation:grow linear both;animation-timeline:scroll()}}
+summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}.pm{transition:transform .3s cubic-bezier(.23,1,.32,1)}details[open] .pm{transform:rotate(45deg)}details[open] .dt{animation:rise .5s cubic-bezier(.23,1,.32,1) both}
+@keyframes travel{from{left:0}to{left:100%}}.trv{position:absolute;top:-5px;width:12px;height:12px;border-radius:50%;background:#3DFF9A;box-shadow:0 0 20px 6px rgba(61,255,154,.5);animation:travel 5s cubic-bezier(.65,0,.35,1) infinite}
+.gate{position:fixed;inset:0;z-index:50;animation:gHide 0s 3.5s forwards}@keyframes gHide{to{visibility:hidden}}
+@keyframes gTop{to{transform:translateY(-100%)}}@keyframes gBot{to{transform:translateY(100%)}}@keyframes gFade{to{opacity:0;transform:scale(.95);filter:blur(8px)}}
+@keyframes gOk{to{border-color:#3DFF9A;color:#3DFF9A;box-shadow:0 0 28px rgba(61,255,154,.45)}}@keyframes gIn{from{opacity:0;transform:translateY(6px)}}@keyframes gRoll{to{transform:translateY(calc(-100% + 64px))}}
+.gtop{animation:gTop .7s cubic-bezier(.77,0,.175,1) 2.8s forwards}.gbot{animation:gBot .7s cubic-bezier(.77,0,.175,1) 2.8s forwards}.gmid{animation:gFade .3s ease-in 2.6s forwards}
+.gbox{animation:gOk .25s ease-out 2.15s forwards}.groll{display:flex;flex-direction:column;animation:gRoll .8s cubic-bezier(.16,1,.3,1) both}.gbar{transform-origin:left;animation:fill 1s cubic-bezier(.65,0,.35,1) 1.2s both}
+.gs1{animation:gIn .3s ease-out .2s both}.gs2{animation:gIn .3s ease-out 1.2s both}.gok{animation:gIn .2s ease-out 2.2s both}
+/* hero waits for the access gate, unless the gate is skipped */
+html:not(.no-gate) .rise{animation-delay:3s}html:not(.no-gate) .d1{animation-delay:3.1s}html:not(.no-gate) .ln{animation-delay:3s}html:not(.no-gate) .roll{animation-delay:3.2s}html.no-gate .d1{animation-delay:.1s}
+html.no-gate .gate{display:none}
+@keyframes floor{to{background-position:0 64px}}@keyframes cflow{to{transform:translateX(-50%)}}@keyframes sweep{from{transform:translateX(-30%)}to{transform:translateX(130%)}}
+.floor{animation:floor 1.6s linear infinite}.cflow{animation:cflow 60s linear infinite}.sweep{animation:sweep 7s cubic-bezier(.45,0,.55,1) infinite}
+@media (prefers-reduced-motion:reduce){.gate{display:none}.floor,.cflow,.sweep{animation:none}.trv,details[open] .dt{animation:none}.pm{transition:none}.ln,.tp,.tp2,.rise,.lat,.pl,.bk,.fl,.bar,.gl,.roll,.cdl,.scan,.rv,.prog,.card:hover::after{animation:none}.card,.nw{transition:none}.card:hover{transform:none}}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+@media (max-width:640px){nav>div{flex-wrap:nowrap!important;overflow-x:auto;gap:20px!important;width:100%;padding-bottom:4px;white-space:nowrap}}
